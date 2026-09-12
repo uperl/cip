@@ -1,7 +1,7 @@
 FROM plicease/ciperl-base:bookworm
 LABEL maintainer="Graham Ollis <plicease@cpan.org>"
 
-RUN curl https://raw.githubusercontent.com/tokuhirom/Perl-Build/master/perl-build | perl - 5.44.0 /opt/perl/5.44.0/
+RUN curl https://raw.githubusercontent.com/tokuhirom/Perl-Build/master/perl-build | perl - https://cpan.metacpan.org/authors/id/L/LE/LEONT/perl-5.44.0.tar.gz /opt/perl/5.44.0/
 
 RUN curl https://cpanmin.us | /opt/perl/5.44.0/bin/perl - App::cpanminus && rm -rf ~/.cpanm
 

@@ -55,6 +55,7 @@ my %perl_sources = (
   '5.41.2'  => 'https://cpan.metacpan.org/authors/id/E/ET/ETHER/perl-5.41.2.tar.gz',
   '5.41.6'  => 'https://cpan.metacpan.org/authors/id/C/CO/CONTRA/perl-5.41.6.tar.gz',
   '5.42.3'  => 'https://cpan.metacpan.org/authors/id/S/SH/SHAY/perl-5.42.3.tar.gz',
+  '5.44.0'  => 'https://cpan.metacpan.org/authors/id/L/LE/LEONT/perl-5.44.0.tar.gz',
   '5.45.1'  => 'https://cpan.metacpan.org/authors/id/P/PE/PEVANS/perl-5.45.1.tar.gz',
 );
 
