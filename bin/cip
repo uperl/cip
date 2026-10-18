@@ -186,7 +186,7 @@ case "$command" in
         --rm \
         $CIP_USE_TTY \
         plicease/ciperl:$CIP_TAG \
-        dzil run --no-build prove -lr xt
+        dzil run --no-build -- prove -lr xt
     else
       docker run \
         -v `pwd`:/work \
