@@ -6,6 +6,10 @@ if [ "x$CIP_TAG" == "x" ]; then
   export CIP_TAG=default
 fi
 
+if [ "x$CIP_DIR" == "x" ]; then
+  export CIP_DIR=$HOME/.cip
+fi
+
 if test -t 1; then
   export CIP_USE_TTY=-it
 else
@@ -130,14 +134,14 @@ case "$command" in
 
   *)
     if [ "x$GITHUB_ACTIONS" == "xtrue" ]; then
-      sudo mkdir -p ~/.cip/install-cache/$CIP_TAG ~/.cip/dzil-cache/$CIP_TAG
+      sudo mkdir -p $CIP_DIR/install-cache/$CIP_TAG $CIP_DIR/dzil-cache/$CIP_TAG
     else
-      mkdir -p ~/.cip/install-cache/$CIP_TAG ~/.cip/dzil-cache/$CIP_TAG
+      mkdir -p $CIP_DIR/install-cache/$CIP_TAG $CIP_DIR/dzil-cache/$CIP_TAG
     fi
     if [ "x$GITHUB_ACTIONS" == "xtrue" ]; then
       if ! [ -e /tmp/cip-chmod-fixup ]; then
-        find ~/.cip/dzil-cache    -print0 | xargs -0 -L 300 sudo chown -R 1000:1000
-        find ~/.cip/install-cache -print0 | xargs -0 -L 300 sudo chown -R 1000:1000
+        find $CIP_DIR/dzil-cache    -print0 | xargs -0 -L 300 sudo chown -R 1000:1000
+        find $CIP_DIR/install-cache -print0 | xargs -0 -L 300 sudo chown -R 1000:1000
         touch /tmp/cip-chmod-fixup
       fi
     fi
@@ -165,9 +169,9 @@ case "$command" in
     fi
     docker run \
       -v `pwd`:/work \
-      -v ~/.cip:/home/cip/.cip \
-      -v ~/.cip/install-cache/"$CIP_TAG":/home/cip/perl5 \
-      -v ~/.cip/dzil-cache/"$CIP_TAG":/home/cip/dzil \
+      -v $CIP_DIR:/home/cip/.cip \
+      -v $CIP_DIR/install-cache/"$CIP_TAG":/home/cip/perl5 \
+      -v $CIP_DIR/dzil-cache/"$CIP_TAG":/home/cip/dzil \
       --rm \
       --tmpfs /tmp \
       $CIP_USE_TTY \
@@ -179,9 +183,9 @@ case "$command" in
     if [ -f dist.ini ]; then
       docker run \
         -v `pwd`:/work \
-        -v ~/.cip:/home/cip/.cip \
-        -v ~/.cip/install-cache/"$CIP_TAG":/home/cip/perl5 \
-        -v ~/.cip/dzil-cache/"$CIP_TAG":/home/cip/dzil \
+        -v $CIP_DIR:/home/cip/.cip \
+        -v $CIP_DIR/install-cache/"$CIP_TAG":/home/cip/perl5 \
+        -v $CIP_DIR/dzil-cache/"$CIP_TAG":/home/cip/dzil \
         --tmpfs /tmp \
         --rm \
         $CIP_USE_TTY \
@@ -190,9 +194,9 @@ case "$command" in
     else
       docker run \
         -v `pwd`:/work \
-        -v ~/.cip:/home/cip/.cip \
-        -v ~/.cip/install-cache/"$CIP_TAG":/home/cip/perl5 \
-        -v ~/.cip/dzil-cache/"$CIP_TAG":/home/cip/dzil \
+        -v $CIP_DIR:/home/cip/.cip \
+        -v $CIP_DIR/install-cache/"$CIP_TAG":/home/cip/perl5 \
+        -v $CIP_DIR/dzil-cache/"$CIP_TAG":/home/cip/dzil \
         --tmpfs /tmp \
         --rm \
         $CIP_USE_TTY \
@@ -218,9 +222,9 @@ case "$command" in
     docker run \
       --name $CIP_CONT \
       -v `pwd`:/work \
-      -v ~/.cip:/home/cip/.cip \
-      -v ~/.cip/install-cache/"$CIP_TAG":/home/cip/perl5 \
-      -v ~/.cip/dzil-cache/"$CIP_TAG":/home/cip/dzil \
+      -v $CIP_DIR:/home/cip/.cip \
+      -v $CIP_DIR/install-cache/"$CIP_TAG":/home/cip/perl5 \
+      -v $CIP_DIR/dzil-cache/"$CIP_TAG":/home/cip/dzil \
       -d \
       plicease/ciperl:$CIP_TAG \
       sleep 86400
@@ -403,7 +407,7 @@ case "$command" in
 
   clean)
     cip stop
-    rm -rf ~/.cip/install-cache/$CIP_TAG ~/.cip/dzil-cache/$CIP_TAG
+    rm -rf $CIP_DIR/install-cache/$CIP_TAG $CIP_DIR/dzil-cache/$CIP_TAG
     ;;
 
   stop_all|stop-all)
@@ -419,7 +423,7 @@ case "$command" in
 
   clean_all|clean-all)
     cip stop-all
-    rm -rf ~/.cip
+    rm -rf $CIP_DIR
     ;;
 
   pkg)
