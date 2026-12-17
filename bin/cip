@@ -16,6 +16,15 @@ else
   export CIP_USE_TTY=
 fi
 
+# Docker 29.4+ (moby/profiles seccomp v0.2.1+) makes socketcall(2) fail with
+# ENOSYS by default.  32-bit x86 glibc still routes socket calls through
+# socketcall, so DNS, curl, apt and cpanm all break inside the *32 images
+# (e.g. "getaddrinfo() thread failed to start").
+case "$CIP_TAG" in
+  *32) export CIP_SECCOMP="--security-opt seccomp=unconfined" ;;
+  *)   export CIP_SECCOMP= ;;
+esac
+
 function usage {
   cat <<EOF
 usage: $0 [subcommand]
@@ -175,6 +184,7 @@ case "$command" in
       --rm \
       --tmpfs /tmp \
       $CIP_USE_TTY \
+      $CIP_SECCOMP \
       plicease/ciperl:$CIP_TAG
   ;;
 
@@ -226,6 +236,7 @@ case "$command" in
       -v $CIP_DIR/install-cache/"$CIP_TAG":/home/cip/perl5 \
       -v $CIP_DIR/dzil-cache/"$CIP_TAG":/home/cip/dzil \
       -d \
+      $CIP_SECCOMP \
       plicease/ciperl:$CIP_TAG \
       sleep 86400
     ;;
